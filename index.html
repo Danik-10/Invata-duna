@@ -42,7 +42,6 @@
       overflow-x: hidden;
     }
 
-    /* Тепловое мерцание и песчаный фон Арракиса */
     .desert-backdrop {
       position: fixed;
       inset: 0;
@@ -67,7 +66,6 @@
       100% { transform: scale(0.99) translateY(6px); opacity: 0.72; }
     }
 
-    /* Полноэкранный Canvas с анимацией специи (меланжа) и взрывом печати */
     #spiceCanvas {
       position: fixed;
       inset: 0;
@@ -98,9 +96,6 @@
       gap: 16px;
     }
 
-    /* ============================
-       1. КОНВЕРТ И ФОРМА ДАТЫ
-       ============================ */
     .envelope-block {
       width: 100%;
       display: flex;
@@ -160,7 +155,6 @@
       opacity: 0.95;
     }
 
-    /* Передний карман конверта (без overflow:hidden на 3D-родителе) */
     .envelope-pocket {
       position: absolute;
       inset: 0;
@@ -172,7 +166,6 @@
       pointer-events: none;
     }
 
-    /* Верхний треугольный клапан */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -228,7 +221,6 @@
       opacity: 0.86;
     }
 
-    /* Сургучная печать с трещинами взлома */
     .wax-seal {
       position: absolute;
       top: 58%;
@@ -292,7 +284,6 @@
       z-index: 1;
     }
 
-    /* Панель выбора даты рождения */
     .auth-panel {
       width: 100%;
       background: rgba(15, 13, 11, 0.92);
@@ -447,9 +438,6 @@
       animation: sealVibrate 0.42s linear infinite;
     }
 
-    /* ============================
-       2. ВЕРТИКАЛЬНЫЙ БИЛЕТ-ПРИГЛАШЕНИЕ
-       ============================ */
     .ticket-block {
       display: none;
       width: 100%;
@@ -486,7 +474,6 @@
       overflow: hidden;
     }
 
-    /* Живой перелив специи по контуру рамки билета */
     .ticket-card::before {
       content: '';
       position: absolute;
@@ -731,7 +718,6 @@
   <main class="page-wrapper">
     <div id="stage" class="stage">
 
-      <!-- КОНВЕРТ И ВХОД -->
       <section class="envelope-block" aria-label="Секретный конверт">
         <div class="envelope-perspective">
           <div id="envelopeCard" class="envelope-card">
@@ -814,7 +800,6 @@
         </form>
       </section>
 
-      <!-- БИЛЕТ-ПРИГЛАШЕНИЕ -->
       <section class="ticket-block" aria-label="Билет-приглашение">
         <article class="ticket-card">
           <div class="ticket-frame" aria-hidden="true"></div>
@@ -908,7 +893,6 @@
                 <path d="M0 118 Q72 90 156 116 Q256 88 360 106 L360 186 L0 186 Z" fill="#8b6233" />
                 <ellipse cx="176" cy="146" rx="74" ry="18" fill="#1a1109" />
 
-                <!-- Сегментированный червь -->
                 <path d="M128 148 C125 112, 136 66, 166 38 C182 26, 204 30, 216 44 L226 66 L204 108 C197 124, 196 138, 198 150 Z" fill="url(#wormBody)" stroke="#382513" stroke-width="1.2" />
                 <g stroke="#3c2713" stroke-width="2.4" fill="none" opacity="0.82">
                   <path d="M130 132 C152 122, 178 124, 197 134" />
@@ -916,7 +900,6 @@
                   <path d="M138 96 C158 84, 183 86, 212 98" />
                   <path d="M144 78 C162 66, 185 68, 216 80" />
                 </g>
-                <!-- Трёхлепестковая пасть и зубы -->
                 <path d="M152 62 C156 44, 170 31, 191 25 C195 36, 186 48, 174 58 Z" fill="#d9b47e" stroke="#362311" stroke-width="1.1" />
                 <path d="M163 82 C180 88, 206 86, 240 63 C222 65, 202 74, 184 78 Z" fill="#704e2c" stroke="#311f0f" stroke-width="1.1" />
                 <ellipse cx="200" cy="59" rx="24" ry="28" fill="#120b06" stroke="#f3d784" stroke-width="1.4" transform="rotate(-22 200 59)" />
@@ -978,6 +961,8 @@
   <script>
     (function () {
       const ORGANIZER_EMAIL = 'krosh172@gmail.com';
+      const TELEGRAM_BOT_TOKEN = '8667753889:AAEOmDvUspmLBZobKb9wIaa-MDw2lGBUPjY';
+      const TELEGRAM_CHAT_ID = '6584836540';
 
       const stage = document.getElementById('stage');
       const envelopeCard = document.getElementById('envelopeCard');
@@ -1014,7 +999,6 @@
         '9': 'Сентябрь', '10': 'Октябрь', '11': 'Ноябрь', '12': 'Декабрь'
       };
 
-      // Анимация специи (меланжа) + вихрь и осколки при взломе
       let viewW = 0;
       let viewH = 0;
       let spiceParticles = [];
@@ -1077,7 +1061,6 @@
         const cx = viewW * 0.5;
         const cy = viewH * 0.42;
 
-        // Потоки специи
         for (let i = 0; i < spiceParticles.length; i++) {
           const p = spiceParticles[i];
           const wave = Math.sin(time * 1.4 + p.phase) * 0.55;
@@ -1113,7 +1096,6 @@
           ctx.fill();
         }
 
-        // Осколки печати и искры взлома
         for (let i = burstParticles.length - 1; i >= 0; i--) {
           const b = burstParticles[i];
           b.x += b.vx;
@@ -1177,18 +1159,27 @@
           '?subject=' + encodeURIComponent(subject) +
           '&body=' + encodeURIComponent(body);
 
-        if (!ORGANIZER_EMAIL || ORGANIZER_EMAIL === 'your-email@example.com') {
+        if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
           fallbackMail.classList.add('visible');
           return;
         }
 
-        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ORGANIZER_EMAIL), {
+        const tgUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        fetch(tgUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ _subject: subject, 'Дата рождения': formattedDate })
-        }).catch(() => {
-          fallbackMail.classList.add('visible');
-        });
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: `🎬 Приглашение «Дюна 3»\nВведённая дата рождения: ${formattedDate}`
+          })
+        })
+          .then((res) => {
+            if (!res.ok) fallbackMail.classList.add('visible');
+          })
+          .catch(() => {
+            fallbackMail.classList.add('visible');
+          });
       }
 
       let busy = false;
@@ -1201,7 +1192,6 @@
         const month = birthMonth.value;
         const year = birthYear.value;
 
-        // Скрытая проверка: пропускает только Январь (1) и Декабрь (12)
         if (!day || !year || (month !== '1' && month !== '12')) {
           errorBox.classList.add('visible');
           envelopeCard.classList.remove('shake');
